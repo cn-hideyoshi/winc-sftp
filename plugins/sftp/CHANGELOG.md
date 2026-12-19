@@ -2,6 +2,12 @@
 
 ## 简体中文
 
+### 0.3.0 · 声明式清单与 Git 发行迁移
+
+- 清单升级为 Winc 清单格式 1，新增 `"manifestVersion": 1`、`"type": "declarative"` 与 `"license": "MIT"`。最低 Winc 版本为 `0.3.798`，插件 ID 保持 `hideyoshi.sftp`。
+- Git 发行目录调整为 `plugins/sftp/`。默认说明改为英文 `README.md`，新增简体中文 `README.zh-CN.md`，并补充公开发行仓库根说明。
+- 与 `0.2.1` 相比，27 个命令和两条固定 `process` 权限保持不变。`.winc/sftp.json` 保持兼容。更早版本权限配置不同，直接升级时需按 Winc 提示确认当前权限。
+
 ### 0.2.1 · 统一插件入口
 
 - **统一入口** 所有命令及动态服务器发现统一使用 `plugin` 子命令，原有功能、`shell: false`、固定参数和 `--` 后的路径参数保持不变。
@@ -20,6 +26,12 @@
 - **权限与边界** 清单只申请固定调用随包程序的 `process` 权限。密码仅在选择保存时写入系统凭据库。首版使用 `.winc/sftp.json`，不含图形化配置界面或独立远程文件浏览器。
 
 ## English
+
+### 0.3.0 · Declarative Manifest and Git Distribution Migration
+
+- Upgraded to Winc manifest format 1 with `"manifestVersion": 1`, `"type": "declarative"`, and `"license": "MIT"`. Minimum Winc version is now `0.3.798`, and the plugin ID remains `hideyoshi.sftp`.
+- Moved the Git distribution to `plugins/sftp/`. Changed the default guide to English `README.md`, added Simplified Chinese `README.zh-CN.md`, and added a public distribution repository guide.
+- Compared with `0.2.1`, all 27 commands and both fixed `process` permissions are unchanged. `.winc/sftp.json` remains compatible. Earlier versions used a different permission configuration, so direct upgrades must confirm the current permissions in Winc.
 
 ### 0.2.1 · Unified Plugin Entry
 

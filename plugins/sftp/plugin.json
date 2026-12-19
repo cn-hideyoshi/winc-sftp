@@ -1,10 +1,13 @@
 {
   "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
   "id": "hideyoshi.sftp",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.2.1",
-  "winc": ">=0.3.601",
+  "version": "0.3.0",
+  "winc": ">=0.3.798",
+  "license": "MIT",
   "platforms": [
     "macos",
     "linux",
