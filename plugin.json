@@ -1,0 +1,793 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "id": "hideyoshi.sftp",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.2.1",
+  "winc": ">=0.3.601",
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/bin/winc-sftp",
+      "args": ["plugin"]
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/bin/winc-sftp.exe",
+      "args": ["plugin"]
+    }
+  ],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "server",
+        "title": "%input.server%",
+        "description": "%input.server.description%",
+        "type": "choice",
+        "required": true,
+        "remember": false,
+        "discover": {
+          "command": {
+            "command": {
+              "macos": "${plugin:dir}/bin/winc-sftp",
+              "linux": "${plugin:dir}/bin/winc-sftp",
+              "windows": "${plugin:dir}/bin/winc-sftp.exe"
+            },
+            "args": ["plugin", "servers", "--root", "${project:root}"],
+            "cwd": "${project:root}",
+            "shell": false
+          }
+        }
+      }
+    ],
+    "commands": [
+      {
+        "id": "upload-current",
+        "title": "%command.upload-current%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "upload", "--root", "${project:root}", "--", "${file:path}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "download-current",
+        "title": "%command.download-current%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "download", "--document", "--root", "${project:root}", "--", "${file:path}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "notify",
+        "save": "none",
+        "confirm": "%confirm.download-current%",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "upload-current-to-server",
+        "title": "%command.upload-current-to-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "upload",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}",
+          "--",
+          "${file:path}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "download-current-from-server",
+        "title": "%command.download-current-from-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "download",
+          "--document",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}",
+          "--",
+          "${file:path}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "notify",
+        "save": "none",
+        "confirm": "%confirm.download-current%",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "upload-selection",
+        "title": "%command.upload-selection%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "upload", "--root", "${project:root}", "--", "${files:paths}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "download-selection",
+        "title": "%command.download-selection%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "download", "--root", "${project:root}", "--", "${files:paths}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "upload-selection-to-server",
+        "title": "%command.upload-selection-to-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "upload",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}",
+          "--",
+          "${files:paths}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "download-selection-from-server",
+        "title": "%command.download-selection-from-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "download",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}",
+          "--",
+          "${files:paths}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "upload-project",
+        "title": "%command.upload-project%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "upload", "--root", "${project:root}", "--", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "download-project",
+        "title": "%command.download-project%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "download", "--root", "${project:root}", "--", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "upload-project-to-server",
+        "title": "%command.upload-project-to-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "upload",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}",
+          "--",
+          "${project:root}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "download-project-from-server",
+        "title": "%command.download-project-from-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "download",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}",
+          "--",
+          "${project:root}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "none",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "save",
+        "title": "%command.save%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "save", "--root", "${project:root}", "--", "${file:path}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "save": "none",
+        "runOnSave": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        },
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "test",
+        "title": "%command.test%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "test", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "test-server",
+        "title": "%command.test-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "test",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "select-server",
+        "title": "%command.select-server%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": [
+          "plugin",
+          "select",
+          "--root",
+          "${project:root}",
+          "--server",
+          "${input:server}"
+        ],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "toggle-auto-upload",
+        "title": "%command.toggle-auto-upload%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "toggle", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "start-watch",
+        "title": "%command.start-watch%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "start", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "stop-watch",
+        "title": "%command.stop-watch%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "stop", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "watch-status",
+        "title": "%command.watch-status%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "status", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "retry-failed",
+        "title": "%command.retry-failed%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "retry", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "resolve-pending",
+        "title": "%command.resolve-pending%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "resolve", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "view-logs",
+        "title": "%command.view-logs%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "logs", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "output": {
+          "to": "newDocument"
+        },
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "init-config",
+        "title": "%command.init-config%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "init", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "output": {
+          "to": "open",
+          "path": ".winc/sftp.json"
+        },
+        "when": {
+          "remote": false
+        }
+      },
+      {
+        "id": "edit-config",
+        "title": "%command.edit-config%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "edit", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "output": {
+          "to": "open",
+          "path": ".winc/sftp.json"
+        },
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      },
+      {
+        "id": "deployment-settings",
+        "title": "%command.settings%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "settings", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "when": {
+          "remote": false
+        }
+      },
+      {
+        "id": "forget-project",
+        "title": "%command.forget-project%",
+        "command": {
+          "macos": "${plugin:dir}/bin/winc-sftp",
+          "linux": "${plugin:dir}/bin/winc-sftp",
+          "windows": "${plugin:dir}/bin/winc-sftp.exe"
+        },
+        "args": ["plugin", "forget", "--root", "${project:root}"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "confirm": "%confirm.forget%",
+        "when": {
+          "projectFiles": [".winc/sftp.json"],
+          "remote": false
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "upload-selection",
+        "where": ["file", "folder"],
+        "title": "%menu.upload-selection%",
+        "icon": "winc:upload"
+      },
+      {
+        "command": "upload-selection-to-server",
+        "where": ["file", "folder"],
+        "title": "%menu.upload-selection-to-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "download-selection",
+        "where": ["file", "folder"],
+        "title": "%menu.download-selection%",
+        "icon": "winc:download"
+      },
+      {
+        "command": "download-selection-from-server",
+        "where": ["file", "folder"],
+        "title": "%menu.download-selection-from-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "upload-current",
+        "where": ["editor"],
+        "title": "%menu.upload-current%",
+        "icon": "winc:upload"
+      },
+      {
+        "command": "upload-current-to-server",
+        "where": ["editor"],
+        "title": "%menu.upload-current-to-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "download-current",
+        "where": ["editor"],
+        "title": "%menu.download-current%",
+        "icon": "winc:download"
+      },
+      {
+        "command": "download-current-from-server",
+        "where": ["editor"],
+        "title": "%menu.download-current-from-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "upload-project",
+        "where": ["project"],
+        "title": "%menu.upload-project%",
+        "icon": "winc:upload"
+      },
+      {
+        "command": "upload-project-to-server",
+        "where": ["project"],
+        "title": "%menu.upload-project-to-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "download-project",
+        "where": ["project"],
+        "title": "%menu.download-project%",
+        "icon": "winc:download"
+      },
+      {
+        "command": "download-project-from-server",
+        "where": ["project"],
+        "title": "%menu.download-project-from-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "test",
+        "where": ["project"],
+        "title": "%menu.test%",
+        "icon": "winc:test"
+      },
+      {
+        "command": "test-server",
+        "where": ["project"],
+        "title": "%menu.test-server%",
+        "icon": "winc:test"
+      },
+      {
+        "command": "select-server",
+        "where": ["project"],
+        "title": "%menu.select-server%",
+        "icon": "winc:server"
+      },
+      {
+        "command": "toggle-auto-upload",
+        "where": ["project"],
+        "title": "%menu.toggle-auto-upload%",
+        "icon": "winc:sync"
+      },
+      {
+        "command": "start-watch",
+        "where": ["project"],
+        "title": "%menu.start-watch%",
+        "icon": "winc:run"
+      },
+      {
+        "command": "stop-watch",
+        "where": ["project"],
+        "title": "%menu.stop-watch%",
+        "icon": "winc:stop"
+      },
+      {
+        "command": "watch-status",
+        "where": ["project"],
+        "title": "%menu.watch-status%",
+        "icon": "winc:info"
+      },
+      {
+        "command": "resolve-pending",
+        "where": ["project"],
+        "title": "%menu.resolve-pending%",
+        "icon": "winc:checklist"
+      },
+      {
+        "command": "retry-failed",
+        "where": ["project"],
+        "title": "%menu.retry-failed%",
+        "icon": "winc:refresh"
+      },
+      {
+        "command": "view-logs",
+        "where": ["project"],
+        "title": "%menu.view-logs%",
+        "icon": "winc:history"
+      },
+      {
+        "command": "edit-config",
+        "where": ["project"],
+        "title": "%menu.edit-config%",
+        "icon": "winc:settings"
+      },
+      {
+        "command": "deployment-settings",
+        "where": ["project"],
+        "title": "%menu.settings%",
+        "icon": "winc:settings"
+      },
+      {
+        "command": "init-config",
+        "where": ["project"],
+        "title": "%menu.init-config%",
+        "icon": "winc:file"
+      },
+      {
+        "command": "forget-project",
+        "where": ["project"],
+        "title": "%menu.forget-project%",
+        "icon": "winc:delete"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "upload-current",
+        "where": "toolbar",
+        "title": "%button.upload%",
+        "icon": "winc:upload"
+      },
+      {
+        "command": "download-current",
+        "where": "toolbar",
+        "title": "%button.download%",
+        "icon": "winc:download"
+      },
+      {
+        "command": "toggle-auto-upload",
+        "where": "toolbar",
+        "title": "%button.auto-upload%",
+        "icon": "winc:sync"
+      }
+    ]
+  }
+}

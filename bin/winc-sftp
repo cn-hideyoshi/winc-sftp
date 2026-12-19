@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+case "$0" in
+  */*)
+    script_dir=${0%/*}
+    [ -n "$script_dir" ] || script_dir=/
+    ;;
+  *)
+    script_dir=.
+    ;;
+esac
+case "$script_dir" in
+  /*) ;;
+  *) script_dir="./$script_dir" ;;
+esac
+
+os_name=$(command -p uname -s 2>/dev/null) || {
+  printf '%s\n' "winc-sftp: unable to determine operating system" >&2
+  exit 1
+}
+case "$os_name" in
+  Linux) os=linux ;;
+  Darwin) os=darwin ;;
+  *)
+    printf '%s\n' "winc-sftp: unsupported operating system: $os_name" >&2
+    exit 1
+    ;;
+esac
+
+arch_name=$(command -p uname -m 2>/dev/null) || {
+  printf '%s\n' "winc-sftp: unable to determine system architecture" >&2
+  exit 1
+}
+case "$arch_name" in
+  x86_64|amd64) arch=amd64 ;;
+  arm64|aarch64) arch=arm64 ;;
+  *)
+    printf '%s\n' "winc-sftp: unsupported architecture: $arch_name" >&2
+    exit 1
+    ;;
+esac
+
+target="${script_dir}/${os}-${arch}/winc-sftp"
+
+if [ ! -f "$target" ]; then
+  printf '%s\n' "winc-sftp: platform executable not found: $target" >&2
+  exit 127
+fi
+if [ ! -x "$target" ]; then
+  printf '%s\n' "winc-sftp: platform executable is not executable: $target" >&2
+  exit 126
+fi
+
+exec "$target" "$@"
